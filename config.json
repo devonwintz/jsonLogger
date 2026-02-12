@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "disable_existing_loggers": false,
+  "formatters": {
+    "complete_json": {
+      "()": "logging_setup.JSONFormatter",
+      "schema": {
+        "eventTime": "eventTime",
+        "level": "levelname",
+        "message": "message"
+
+      }
+    }
+  },
+  "handlers": {
+    "console": {
+      "class": "logging.StreamHandler",
+      "level": "DEBUG",
+      "formatter": "complete_json",
+      "stream": "ext://sys.stdout"
+    },
+    "complete_file": {
+      "class": "logging.handlers.RotatingFileHandler",
+      "level": "INFO",
+      "formatter": "complete_json",
+      "filename": "logs/complete.log",
+      "maxBytes": 10485760,
+      "backupCount": 5,
+      "encoding": "utf8"
+    },
+    "error_file": {
+      "class": "logging.handlers.RotatingFileHandler",
+      "level": "ERROR",
+      "formatter": "complete_json",
+      "filename": "logs/error.log",
+      "maxBytes": 10485760,
+      "backupCount": 5,
+      "encoding": "utf8"
+    }
+  },
+  "loggers": {
+    "complete": {
+      "level": "INFO",
+      "handlers": ["console", "complete_file"],
+      "propagate": false
+    },
+    "error": {
+      "level": "ERROR",
+      "handlers": ["console", "error_file"],
+      "propagate": false
+    }
+  },
+  "root": {
+    "level": "WARNING",
+    "handlers": ["console"]
+  }
+}
